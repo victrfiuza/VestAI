@@ -4,7 +4,7 @@ Protótipo Expo do provador virtual de roupas. Após login ou cadastro via Supab
 
 ## Executar localmente
 
-Requisitos: Node.js 22.13+ e .NET 10 SDK. No diretório `frontend`, instale dependências com `npm install` e inicie com `npx expo start`. No diretório `backend/Trab.Api`, inicie a API com `dotnet run`.
+Requisitos: Node.js 22.13+ e .NET 10 SDK. No diretório `frontend`, instale dependências com `npm install` e inicie com `npx expo start`. No diretório `backend/VestAI.Api`, inicie a API com `dotnet run`.
 
 Configure `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` e `EXPO_PUBLIC_API_URL` no ambiente do frontend (um `.env.local` ignorado pelo Git serve). A API recebe `Supabase:Url` e `Supabase:PublishableKey` via configuração .NET; no perfil Development, os valores públicos do projeto estão em `appsettings.Development.json`. Nunca use uma chave secreta ou service role no app. Para autenticação por e-mail, confirme o endereço antes de entrar se a confirmação estiver habilitada no Supabase.
 
@@ -12,7 +12,7 @@ Use `http://localhost:5052` como URL da API no navegador (perfil HTTP do backend
 
 Para gerar imagens, a API requer `GoogleCloud:ProjectId` (o valor local está em `appsettings.Development.json`), API `aiplatform.googleapis.com` habilitada e Application Default Credentials com acesso ao Vertex AI (`gcloud auth application-default login` no desenvolvimento). Em produção, use identidade de serviço gerenciada, sem arquivo de chave no frontend. Cada clique em "Experimentar roupa" chama o modelo e pode consumir créditos do Google Cloud. Limites, orçamento e cotas devem ser configurados no projeto antes de expor o endpoint a terceiros.
 
-Para validar o frontend: `npx tsc --noEmit` e `npx expo lint`. Para validar a API: `dotnet build backend/Trab.Api/Trab.Api.csproj` a partir do diretório `trab`.
+Para validar o frontend: `npx tsc --noEmit` e `npx expo lint`. Para validar a API: `dotnet build backend/VestAI.Api/VestAI.Api.csproj` a partir da raiz do repositório.
 
 ## Antes de disponibilizar a terceiros
 

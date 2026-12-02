@@ -85,7 +85,7 @@ No navegador, o app envia o objeto `File` selecionado. No nativo, envia `uri`, n
 
 ### 4.2 API ASP.NET Core
 
-O backend fica em [`backend/Trab.Api/Program.cs`](backend/Trab.Api/Program.cs). É uma Minimal API: configuração e endpoints estão no `Program.cs`, sem controllers ou camada de negócio separada nesta primeira versão. O projeto compila para .NET 10 e referencia o SDK oficial [`Google.GenAI`](backend/Trab.Api/Trab.Api.csproj), versão 1.25.0.
+O backend fica em [`backend/VestAI.Api/Program.cs`](backend/VestAI.Api/Program.cs). É uma Minimal API: configuração e endpoints estão no `Program.cs`, sem controllers ou camada de negócio separada nesta primeira versão. O projeto compila para .NET 10 e referencia o SDK oficial [`Google.GenAI`](backend/VestAI.Api/VestAI.Api.csproj), versão 1.25.0.
 
 Responsabilidades atuais:
 
@@ -127,7 +127,7 @@ Na inspeção de 09/10/2026, a tabela não tinha registros. Isso é coerente com
 
 A RLS é uma regra de acesso do PostgreSQL que restringe linhas conforme a identidade/contexto da requisição. Ela é essencial para permitir que cada usuário acesse somente seus próprios resultados quando a persistência for conectada. A existência da tabela e da RLS, sozinha, não significa que este fluxo atual grava ou protege um histórico que ainda não existe.
 
-Não há, no diretório `trab`, uma migration SQL local que recrie essa tabela e o bucket. Para reproduzir a infraestrutura em outro projeto, será necessário adicionar migrations versionadas e documentar as políticas de banco e Storage.
+Não há, no repositório, uma migration SQL local que recrie essa tabela e o bucket. Para reproduzir a infraestrutura em outro projeto, será necessário adicionar migrations versionadas e documentar as políticas de banco e Storage.
 
 ### 4.5 Vertex AI e Gemini 3 Pro Image
 
@@ -242,7 +242,7 @@ A API configura o limite total do corpo HTTP do Kestrel em 21 MiB. Esse limite c
 | `GoogleCloud:ProjectId` | Projeto faturado/selecionado para Vertex AI. | Identificador, não é credencial. |
 | ADC | Identidade usada pelo SDK Google no backend. | Credencial privada; deve permanecer fora do repositório e do cliente. |
 
-No desenvolvimento, as variáveis Expo são carregadas de `frontend/.env.local`, ignorado pelo Git por `.env*.local`. As opções do backend para Development ficam em [`backend/Trab.Api/appsettings.Development.json`](backend/Trab.Api/appsettings.Development.json). Esse arquivo contém identificadores e chave publicável, não deve receber service-role key, API key Google ou segredo privado.
+No desenvolvimento, as variáveis Expo são carregadas de `frontend/.env.local`, ignorado pelo Git por `.env*.local`. As opções do backend para Development ficam em [`backend/VestAI.Api/appsettings.Development.json`](backend/VestAI.Api/appsettings.Development.json). Esse arquivo contém identificadores e chave publicável, não deve receber service-role key, API key Google ou segredo privado.
 
 O login ADC foi configurado localmente com a CLI Google. Em produção, a API deve receber identidade via ambiente gerenciado (por exemplo, service account vinculada ao runtime/workload identity), sem distribuir JSON de chave ao app ou commitar credenciais. A chamada de inferência pode consumir créditos/faturamento do projeto a cada solicitação; o código não possui um bloqueio interno de custo.
 
@@ -304,7 +304,7 @@ A validação de MIME/tamanho no cliente melhora a UX; a validação no backend 
 
 ### Frontend
 
-No terminal, dentro de `trab/frontend`:
+No terminal, dentro de `frontend`:
 
 ```powershell
 npm install
@@ -323,7 +323,7 @@ Abra `http://localhost:8082`.
 
 ### API
 
-No terminal, dentro de `trab/backend/Trab.Api`:
+No terminal, dentro de `backend/VestAI.Api`:
 
 ```powershell
 gcloud auth application-default login
