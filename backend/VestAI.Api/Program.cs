@@ -7,14 +7,12 @@ builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 
 builder.Services.AddHttpClient("supabase-auth", client => client.Timeout = TimeSpan.FromSeconds(10));
 if (builder.Environment.IsDevelopment())
 	builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
-		// Só em desenvolvimento: aceita qualquer origem (localhost ou IP da rede local, ex.: navegador do celular).
 		policy.SetIsOriginAllowed(_ => true).WithMethods("POST").AllowAnyHeader()));
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 	app.UseCors();
 
-// Registro de tempo e status de cada experimentação (dados de execução da API, seção 3.8 d).
 app.Use(async (context, next) =>
 {
 	if (!context.Request.Path.StartsWithSegments("/api/try-ons"))
@@ -103,7 +101,6 @@ app.MapPost("/api/try-ons", async (HttpRequest request, IConfiguration config, I
 	if (string.IsNullOrWhiteSpace(projectId))
 		return Results.Problem("Projeto Google Cloud não configurado.", statusCode: 503);
 
-	// Tipo de peça escolhido no aplicativo (opcional); orienta qual peça deve ser substituída.
 	var garmentHint = form["garmentType"].ToString() switch
 	{
 		"Camiseta" or "Moletom" => "an upper-body top (t-shirt, shirt or blouse)",
@@ -175,8 +172,6 @@ app.MapPost("/api/try-ons", async (HttpRequest request, IConfiguration config, I
 				Part.FromBytes(garmentBytes, garment.ContentType)
 			]
 		};
-		// Modelo configurável (GoogleCloud:Model). Ajuste do ciclo 2 do DSR: novas tentativas
-		// automáticas quando o Vertex AI responde 429 (limite de uso/cota), com espera crescente.
 		var model = config["GoogleCloud:Model"] is { Length: > 0 } configured ? configured : "gemini-3-pro-image";
 		var maxRetries = Math.Clamp(config.GetValue("GoogleCloud:MaxRetries", 3), 0, 3);
 		var retryDelays = new[] { TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(4), TimeSpan.FromSeconds(8) }[..maxRetries];

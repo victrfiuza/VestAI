@@ -1,8 +1,6 @@
 import { ScrollViewStyleReset } from 'expo-router/html';
 import type { PropsWithChildren } from 'react';
 
-// HTML base da versão web. Carrega a Inter (todos os pesos) como alternativa à
-// San Francisco, que o navegador usa automaticamente em aparelhos Apple.
 export default function Root({ children }: PropsWithChildren) {
 	return (
 		<html lang="pt-BR">

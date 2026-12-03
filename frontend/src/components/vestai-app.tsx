@@ -29,7 +29,6 @@ type GarmentType = 'Camiseta' | 'Calça' | 'Moletom' | 'Jaqueta';
 type WardrobeCategory = 'Tops' | 'Calças' | 'Calçados';
 type PhotoTarget = 'person' | 'garment' | 'look' | 'wardrobe';
 
-// Um pouco acima do limite da API (90 s), para a API responder 504 antes do app desistir.
 const REQUEST_TIMEOUT_MS = 100_000;
 
 type WardrobeItem = {
@@ -60,7 +59,6 @@ const COLORS = {
 	online: '#2E9E5B',
 };
 
-// Tipografia: San Francisco (fonte do sistema Apple) quando disponível; Inter como alternativa.
 type Weight = '400' | '500' | '600' | '700' | '800';
 const INTER: Record<Weight, string> = {
 	'400': 'Inter_400Regular',
@@ -132,7 +130,6 @@ const INITIAL_HISTORY: HistoryItem[] = [
 	{ id: 'h5', name: 'Blusa amarela', time: '18:32', group: 'Ontem', image: PHOTOS.blouse, favorite: false },
 ];
 
-// Poucos ícones, apenas onde o texto não cabe: navegação de topo, seleção e favorito.
 const ICONS = {
 	back: { ios: 'chevron.left', android: 'arrow_back_ios_new', web: 'arrow_back_ios_new' },
 	close: { ios: 'xmark', android: 'close', web: 'close' },
@@ -271,7 +268,7 @@ function UploadTile({
 	emptyText: string;
 	uri: string | null;
 	onGallery: () => void;
-	onCamera: () => void;
+	onCamera?: () => void;
 }) {
 	return (
 		<View style={styles.uploadColumn}>
@@ -288,11 +285,13 @@ function UploadTile({
 					</View>
 				)}
 			</Pressable>
-			<View style={styles.uploadLinks}>
-				<TextLink label={uri ? 'Trocar' : 'Galeria'} onPress={onGallery} />
-				<Text style={styles.uploadDot}>·</Text>
-				<TextLink label="Câmera" onPress={onCamera} />
-			</View>
+			{onCamera ? (
+				<View style={styles.uploadLinks}>
+					<TextLink label={uri ? 'Trocar' : 'Galeria'} onPress={onGallery} />
+					<Text style={styles.uploadDot}>·</Text>
+					<TextLink label="Câmera" onPress={onCamera} />
+				</View>
+			) : null}
 		</View>
 	);
 }
@@ -893,7 +892,7 @@ export default function VestAIApp() {
 				<View style={styles.rowBetween}>
 					<Wordmark />
 					{session
-						? <View style={styles.status}><View style={styles.statusDot} /><Text style={styles.caption}>Conectado</Text></View>
+						? <Pressable accessibilityRole="button" accessibilityLabel="Abrir conta" onPress={() => setShowAuth(true)} style={styles.status}><View style={styles.statusDot} /><Text style={styles.caption}>Conectado</Text></Pressable>
 						: <TextLink label="Entrar" onPress={() => setShowAuth(true)} />}
 				</View>
 				<View style={styles.titleBlock}>
@@ -901,8 +900,8 @@ export default function VestAIApp() {
 					<Text style={styles.lead}>Escolha a peça e uma foto sua.</Text>
 				</View>
 				<View style={styles.uploadRow}>
-					<UploadTile index="01" label="Peça" emptyText="Foto da peça" uri={garmentPreviewUri} onGallery={() => void choosePhoto('garment')} onCamera={() => void choosePhoto('garment', true)} />
-					<UploadTile index="02" label="Você" emptyText="Sua foto" uri={person?.uri ?? null} onGallery={() => void choosePhoto('person')} onCamera={() => void choosePhoto('person', true)} />
+					<UploadTile index="01" label="Peça" emptyText="Foto da peça" uri={garmentPreviewUri} onGallery={() => void choosePhoto('garment')} />
+					<UploadTile index="02" label="Você" emptyText="Sua foto" uri={person?.uri ?? null} onGallery={() => void choosePhoto('person')} />
 				</View>
 				<View style={styles.section}>
 					<Text style={styles.label}>Tipo de peça</Text>

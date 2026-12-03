@@ -12,9 +12,6 @@ import { useEffect } from 'react';
 
 SplashScreen.preventAutoHideAsync();
 
-// San Francisco é a fonte do sistema da Apple (usada automaticamente no iOS e,
-// na web, em aparelhos Apple). Inter é carregada como alternativa para Android,
-// Windows e demais navegadores, pois a licença da SF não permite embuti-la.
 export default function RootLayout() {
 	const [loaded, error] = useFonts({
 		Inter_400Regular,
